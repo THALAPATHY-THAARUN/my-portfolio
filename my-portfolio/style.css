@@ -1,0 +1,257 @@
+/* Universal Resets */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    /* Loads your image and ensures it stays fixed as a dark overlay background while scrolling */
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Hidden canvas framework since we are using your custom background image now */
+#scroll-canvas {
+    display: none;
+}
+
+/* Transparent Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin-left: 2rem; }
+.nav-links a {
+    color: #aaaaaa;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+.nav-links a:hover { color: #e51b24; } 
+
+/* Global Section Framework */
+.panel {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 8% 2rem 8%;
+    z-index: 2;
+}
+
+/* --- HERO SCREEN MATCH DESIGN --- */
+.hero-layout-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    gap: 4rem;
+}
+
+.hero-left-content {
+    flex: 1.2;
+    text-align: left;
+}
+
+.main-greeting {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1.0;
+}
+
+.main-title {
+    font-size: 4.2rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+}
+
+.accent-text {
+    color: #e51b24; 
+}
+
+.sub-headline {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.8rem;
+}
+
+.location-text {
+    font-size: 1.1rem;
+    color: #888888;
+    margin-bottom: 2.5rem;
+}
+
+.action-button {
+    display: inline-block;
+    text-decoration: none;
+    color: #ffffff;
+    background: #e51b24;
+    padding: 0.9rem 2.5rem;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.action-button:hover {
+    background: #b21118;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(229, 27, 36, 0.3);
+}
+
+/* Asymmetric Image Frame Module */
+.hero-right-image {
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.polygon-clipper {
+    width: 420px;
+    height: 440px;
+    background: #111;
+    clip-path: polygon(25% 0%, 100% 10%, 90% 90%, 0% 85%);
+    transition: all 0.5s ease;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.display-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%; 
+    transition: transform 0.5s ease;
+}
+
+.polygon-clipper:hover {
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 90%);
+}
+
+.polygon-clipper:hover .display-photo {
+    transform: scale(1.05);
+}
+
+/* --- ABOUT & EDUCATION (ASH COLOUR BACKGROUND) --- */
+.transparent-box {
+    background: rgba(42, 42, 46, 0.85); /* Ash grey style panel */
+    padding: 3.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    max-width: 750px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* Glassmorphic dark overlay layouts */
+.no-bg-change {
+    background: rgba(4, 4, 6, 0.75) !important;
+}
+
+.transparent-box h2 { font-size: 2.2rem; margin-bottom: 2rem; text-align: center;}
+.edu-details { text-align: left; }
+.edu-details p { font-size: 1.15rem; margin-bottom: 0.6rem; color: #e5e5e5; }
+.bio-text { margin-top: 1rem; color: #b0b0b5; line-height: 1.6; }
+.skills-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 2rem 0; }
+.skills-container h3 { text-align: left; font-size: 1.1rem; margin-bottom: 1rem; color: #aaa; text-transform: uppercase;}
+.skills-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* --- TECHNICAL CORE (4 SLOTS WITH LIGHT RED HOVER) --- */
+.skill-tag {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.5rem 1.3rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    background: rgba(229, 27, 36, 0.15); 
+    border-color: #e51b24;               
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(229, 27, 36, 0.3);
+    transform: translateY(-2px);
+}
+
+/* --- FEATURED PROJECTS (TWO SLOTS VIOLET HOVER) --- */
+.project-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.project-item {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 1.8rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.project-item h4 { font-size: 1.25rem; color: #ffffff; margin-bottom: 0.5rem; transition: color 0.3s; }
+.project-item p { color: #aaaaaa; font-size: 0.95rem; line-height: 1.6; }
+
+.project-item:hover {
+    background: rgba(138, 43, 226, 0.1); 
+    border-color: #8a2be2;                
+    box-shadow: 0 10px 25px rgba(138, 43, 226, 0.25);
+    transform: scale(1.01);
+}
+
+.project-item:hover h4 {
+    color: #8a2be2; 
+}
+
+/* --- GET IN TOUCH (PINK HOVER INTERACTION) --- */
+.contact-links { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+.contact-btn {
+    text-decoration: none; 
+    color: #fff; 
+    padding: 0.7rem 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.15); 
+    border-radius: 10px; 
+    background: rgba(255, 255, 255, 0.03); 
+    transition: all 0.3s ease;
+}
+
+.contact-btn:hover { 
+    background: #ff1493;                
+    border-color: #ff1493;
+    color: #ffffff; 
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+    transform: translateY(-3px);
+}
+
+/* Responsive adjustments for portable displays */
+@media (max-width: 968px) {
+    .hero-layout-container { flex-direction: column-reverse; text-align: center; gap: 2rem;}
+    .hero-left-content { text-align: center; }
+    .main-greeting { font-size: 3.5rem; }
+    .main-title { font-size: 3.2rem; }
+    .polygon-clipper { width: 300px; height: 320px; }
+}
